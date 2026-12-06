@@ -1,0 +1,47 @@
+{# eBay: last sync status and a manual "Import orders" button. #}
+<div class="space-y-5" id="ebayAdmin">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+            <h1 class="text-lg font-semibold text-white flex items-center gap-2"><i class="ti ti-brand-ebay"></i> {{ _('eBay') }}</h1>
+            <p class="text-xs text-slate-400 mt-1">{{ _('Paid eBay orders are imported every few minutes. Stock is deducted and the order starts as processing.') }}</p>
+        </div>
+        <button type="button" id="ebayRun" class="px-3 py-2 text-xs rounded-md border border-white/15 text-slate-200 hover:bg-white/5"><i class="ti ti-download"></i> {{ _('Import orders now') }}</button>
+    </div>
+    <div id="ebayStats" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+    <p id="ebayNotice" class="text-xs text-slate-300 min-h-[1rem]" role="status"></p>
+    <ul id="ebayIssues" class="text-xs text-slate-300 space-y-1"></ul>
+</div>
+<script nonce="{{ script_nonce() }}">
+(function ebayAdmin() {
+  var BASE = '/api/v1/plugins/ebay/';
+  var stats = document.getElementById('ebayStats'), notice = document.getElementById('ebayNotice'), issues = document.getElementById('ebayIssues');
+  function card(label, value) {
+    var d = document.createElement('div'); d.className = 'rounded-lg border border-white/10 p-3';
+    var v = document.createElement('div'); v.className = 'text-lg font-semibold text-white'; v.textContent = value;
+    var l = document.createElement('div'); l.className = 'text-[11px] text-slate-400'; l.textContent = label;
+    d.appendChild(v); d.appendChild(l); return d;
+  }
+  function show(s) {
+    stats.replaceChildren(
+      card({{ _('Imported') | tojson }}, s.imported), card({{ _('Already imported') | tojson }}, s.duplicates),
+      card({{ _('Skipped (unpaid or cancelled)') | tojson }}, s.skipped), card({{ _('Last sync') | tojson }}, s.last_run_at || '-'));
+    var rows = [];
+    (s.unmatched || []).forEach(function (u) { rows.push({{ _('Unknown SKU') | tojson }} + ' ' + u.reference + ': ' + u.skus.join(', ')); });
+    (s.failed || []).forEach(function (f) { rows.push(f.reference + ': ' + f.error); });
+    if (s.error) rows.push(s.error);
+    issues.replaceChildren.apply(issues, rows.map(function (t) { var li = document.createElement('li'); li.textContent = t; return li; }));
+  }
+  async function load() {
+    var res = await ZenUI.api.request(BASE + 'status');
+    if (!res.ok) { notice.textContent = res.message || ''; return; }
+    if (!res.data.configured) notice.textContent = {{ _('eBay is not configured yet: add the keys in the plugin settings.') | tojson }};
+    show(res.data);
+  }
+  document.getElementById('ebayRun').addEventListener('click', async function () {
+    var res = await ZenUI.api.request(BASE + 'import', { method: 'POST' });
+    notice.textContent = res.ok ? '' : (res.message || '');
+    load();
+  });
+  load();
+})();
+</script>

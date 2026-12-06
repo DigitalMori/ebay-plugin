@@ -1,0 +1,21 @@
+{
+  "eBay App ID (Client ID)": "ID de aplicación de eBay (Client ID)",
+  "App ID of your eBay developer application (developer.ebay.com). Stored encrypted.": "ID de aplicación de tu aplicación de desarrollador de eBay (developer.ebay.com). Se guarda cifrado.",
+  "eBay Cert ID (Client Secret)": "Cert ID de eBay (Client Secret)",
+  "Cert ID of the same application. Stored encrypted.": "Cert ID de la misma aplicación. Se guarda cifrado.",
+  "eBay refresh token": "Token de actualización de eBay",
+  "Refresh token of the seller account, granted the sell.fulfillment scope. Stored encrypted.": "Token de actualización de la cuenta de vendedor, con el ámbito sell.fulfillment. Se guarda cifrado.",
+  "eBay marketplace": "Marketplace de eBay",
+  "Marketplace ID of your eBay site, e.g. EBAY_DE, EBAY_FR, EBAY_IT, EBAY_ES, EBAY_NL, EBAY_GB.": "ID de marketplace de tu sitio de eBay, p. ej. EBAY_DE, EBAY_FR, EBAY_IT, EBAY_ES, EBAY_NL, EBAY_GB.",
+  "Use the eBay sandbox": "Usar el sandbox de eBay",
+  "Talk to api.sandbox.ebay.com with sandbox keys instead of the live eBay site.": "Usar api.sandbox.ebay.com con claves de sandbox en lugar del eBay real.",
+  "eBay": "eBay",
+  "Paid eBay orders are imported every few minutes. Stock is deducted and the order starts as processing.": "Los pedidos pagados de eBay se importan cada pocos minutos. Se descuenta el stock y el pedido empieza en procesamiento.",
+  "Import orders now": "Importar pedidos ahora",
+  "Imported": "Importados",
+  "Already imported": "Ya importados",
+  "Skipped (unpaid or cancelled)": "Omitidos (sin pagar o cancelados)",
+  "Last sync": "Última sincronización",
+  "Unknown SKU": "SKU desconocido",
+  "eBay is not configured yet: add the keys in the plugin settings.": "eBay aún no está configurado: añade las claves en los ajustes del plugin."
+}

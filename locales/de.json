@@ -1,0 +1,21 @@
+{
+  "eBay App ID (Client ID)": "eBay App-ID (Client-ID)",
+  "App ID of your eBay developer application (developer.ebay.com). Stored encrypted.": "App-ID Ihrer eBay-Entwickleranwendung (developer.ebay.com). Wird verschlüsselt gespeichert.",
+  "eBay Cert ID (Client Secret)": "eBay Cert-ID (Client-Secret)",
+  "Cert ID of the same application. Stored encrypted.": "Cert-ID derselben Anwendung. Wird verschlüsselt gespeichert.",
+  "eBay refresh token": "eBay-Refresh-Token",
+  "Refresh token of the seller account, granted the sell.fulfillment scope. Stored encrypted.": "Refresh-Token des Verkäuferkontos mit dem Scope sell.fulfillment. Wird verschlüsselt gespeichert.",
+  "eBay marketplace": "eBay-Marktplatz",
+  "Marketplace ID of your eBay site, e.g. EBAY_DE, EBAY_FR, EBAY_IT, EBAY_ES, EBAY_NL, EBAY_GB.": "Marktplatz-ID Ihrer eBay-Seite, z. B. EBAY_DE, EBAY_FR, EBAY_IT, EBAY_ES, EBAY_NL, EBAY_GB.",
+  "Use the eBay sandbox": "eBay-Sandbox verwenden",
+  "Talk to api.sandbox.ebay.com with sandbox keys instead of the live eBay site.": "Mit api.sandbox.ebay.com und Sandbox-Schlüsseln statt mit dem echten eBay arbeiten.",
+  "eBay": "eBay",
+  "Paid eBay orders are imported every few minutes. Stock is deducted and the order starts as processing.": "Bezahlte eBay-Bestellungen werden alle paar Minuten importiert. Der Bestand wird abgebucht und die Bestellung startet als In Bearbeitung.",
+  "Import orders now": "Bestellungen jetzt importieren",
+  "Imported": "Importiert",
+  "Already imported": "Bereits importiert",
+  "Skipped (unpaid or cancelled)": "Übersprungen (unbezahlt oder storniert)",
+  "Last sync": "Letzte Synchronisierung",
+  "Unknown SKU": "Unbekannte SKU",
+  "eBay is not configured yet: add the keys in the plugin settings.": "eBay ist noch nicht eingerichtet: Tragen Sie die Schlüssel in den Plugin-Einstellungen ein."
+}
