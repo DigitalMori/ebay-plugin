@@ -377,3 +377,12 @@ def test_plugin_declares_job_models_and_schema():
 def test_event_handler_ignores_other_statuses():
     from app.plugins.ebay.core_adapter import on_order_status_changed
     on_order_status_changed(order_id=1, new_status="pending")  # returns before touching the database
+
+
+def test_secret_settings_are_password_fields_the_core_encrypts():
+    from app.core.security import is_sensitive_key
+    from app.plugins.ebay.plugin import EbayPlugin
+
+    for item in EbayPlugin().get_extra_settings_schema():
+        if item["key"].endswith(("_secret", "_refresh_token")):
+            assert item["type"] == "password" and is_sensitive_key(item["key"]), item["key"]

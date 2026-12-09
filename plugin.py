@@ -56,9 +56,9 @@ class EbayPlugin(BasePlugin):
         return [
             {"key": CLIENT_ID_KEY, "label": N_("eBay App ID (Client ID)"), "type": "text", "default": "",
              "description": N_("App ID of your eBay developer application (developer.ebay.com). Stored encrypted.")},
-            {"key": CLIENT_SECRET_KEY, "label": N_("eBay Cert ID (Client Secret)"), "type": "text", "default": "",
+            {"key": CLIENT_SECRET_KEY, "label": N_("eBay Cert ID (Client Secret)"), "type": "password", "default": "",
              "description": N_("Cert ID of the same application. Stored encrypted.")},
-            {"key": REFRESH_TOKEN_KEY, "label": N_("eBay refresh token"), "type": "text", "default": "",
+            {"key": REFRESH_TOKEN_KEY, "label": N_("eBay refresh token"), "type": "password", "default": "",
              "description": N_("Refresh token of the seller account, granted the sell.fulfillment scope. Stored encrypted.")},
             {"key": MARKETPLACE_KEY, "label": N_("eBay marketplace"), "type": "text", "default": DEFAULT_MARKETPLACE,
              "description": N_("Marketplace ID of your eBay site, e.g. EBAY_DE, EBAY_FR, EBAY_IT, EBAY_ES, EBAY_NL, EBAY_GB.")},
